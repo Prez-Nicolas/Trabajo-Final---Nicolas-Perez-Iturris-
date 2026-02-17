@@ -1,0 +1,522 @@
+/* ========================= RESET BÁSICO ========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ========================= BODY / FONDO GENERAL ========================= */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #eee;
+  line-height: 1.6;
+  background-color: #111;
+
+  /* Líneas diagonales naranjas sutiles */
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 122, 0, 0.06) 0px,
+    rgba(255, 122, 0, 0.06) 2px,
+    transparent 2px,
+    transparent 40px
+  );
+}
+
+/* ========================= HEADER ========================= */
+header {
+  background: #000;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 3px solid #ff7a00;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+}
+
+header h1 {
+  color: #ff7a00;
+  font-size: 2.3rem;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+/* ========================= NAV ========================= */
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+nav a {
+  color: #eee;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.25s;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  background: #ff7a00;
+  color: #000;
+}
+
+/* ========================= MAIN CONTENEDOR ========================= */
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* ========================= SECTIONS GENERALES ========================= */
+section {
+  background: rgba(27, 27, 27, 0.92);
+  padding: 40px;
+  margin: 40px 0;
+  border-radius: 14px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.7);
+  text-align: center;
+  backdrop-filter: blur(3px);
+}
+
+/* ========================= TITULOS ========================= */
+h2 {
+  color: #ff7a00;
+  margin-bottom: 15px;
+  font-size: 1.9rem;
+}
+
+/* ========================= PÁRRAFOS ========================= */
+section p {
+  margin-bottom: 20px;
+}
+
+/* ========================= IMÁGENES ========================= */
+section img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 14px;
+  margin: 20px auto;
+  display: block;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.8);
+}
+
+section img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 18px 40px rgba(0,0,0,1);
+}
+
+/* ===== BOTÓN PRINCIPAL ===== */
+
+.boton {
+  display: inline-block;
+  background: #ff7a00;
+  color: #000;
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.25s;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+}
+
+.boton:hover {
+  background: #ffa64d;
+  transform: translateY(-2px);
+}
+
+/* ========================= HERO (SOLO INDEX) ========================= */
+.hero {
+  background:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+    url("../img/original-smash-burger(hero).jpg") center/cover no-repeat;
+  padding: 90px 20px;
+  border-radius: 16px;
+}
+
+.hero img {
+  display: none;
+}
+
+.hero h2 {
+  font-size: 2.7rem;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: #ddd;
+}
+
+/* ========================= FOOTER ========================= */
+footer {
+  background: #000;
+  text-align: center;
+  padding: 22px;
+  border-top: 3px solid #ff7a00;
+  margin-top: 40px;
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+/* ========================= RESPONSIVE ========================= */
+@media (max-width: 768px) {
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  header h1 {
+    font-size: 1.9rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+  }
+
+  section {
+    padding: 25px;
+  }
+}
+
+/* ===== ESPECIALIDADES EN FILA ===== */
+.especialidades {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.especialidades article {
+  background: #1f1f1f;
+  padding: 20px;
+  border-radius: 12px;
+  width: 260px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+  transition: 0.3s;
+}
+
+.especialidades article:hover {
+  transform: translateY(-5px);
+}
+
+.especialidades h3 {
+  color: #ff7a00;
+  margin-top: 10px;
+}
+
+/* ===== BOTÓN WHATSAPP FLOTANTE ===== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  z-index: 999;
+  transition: transform 0.25s, filter 0.25s;
+}
+
+.whatsapp-float img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 10px rgba(255, 122, 0, 0.6));
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+/* ===== BLOQUES CON IMAGEN DE FONDO ===== */
+.bloque {
+  position: relative;
+  padding: 50px;
+  margin: 40px auto;
+  max-width: 900px;
+  border-radius: 15px;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0,0,0,0.8);
+}
+
+.bloque::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1;
+}
+
+.bloque > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== IMÁGENES NOSOTROS ===== */
+.bloque-historia {
+  background: url("../img/hamburguersanosotros.png") center/cover no-repeat;
+}
+
+.bloque-filosofia {
+  background: url("../img/nuestrafilosofia.png") center/cover no-repeat;
+}
+
+.bloque-diferencia {
+  background: url("../img/chefs.png") center/cover no-repeat;
+}
+
+.bloque-cocina {
+  background: url("../img/cocina.png") center/cover no-repeat;
+}
+
+/* ===== BLOQUES CONTACTO ===== */
+.bloque-contacto {
+  background: url("../img/hamburguesanosotros.png") center/cover no-repeat;
+}
+
+.bloque-info {
+  background: url("../img/chefs.png") center/cover no-repeat;
+}
+
+.bloque-redes {
+  background: url("../img/nuestrafilosofia.png") center/cover no-repeat;
+}
+
+/* ===== REDES SOCIALES ===== */
+.redes {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.red-social {
+  text-align: center;
+}
+
+.red-social p {
+  margin-bottom: 10px;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.red-social img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  transition: transform 0.25s, filter 0.25s;
+  cursor: pointer;
+  filter: drop-shadow(0 0 10px rgba(255, 122, 0, 0.7));
+}
+
+.red-social img:hover {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 20px rgba(255, 122, 0, 1));
+}
+/* ===== CONTENEDOR ===== */
+
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* ===== CARRUSEL ===== */
+
+.carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 20px;
+}
+
+/* Oculta la barra */
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== TARJETAS ===== */
+
+.carousel article {
+  min-width: 260px;
+  background: #1f1f1f;
+  padding: 20px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+/* ===== IMÁGENES ===== */
+
+.carousel img {
+  width: 100%;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+/* ===== BOTONES ===== */
+
+.prev,
+.next {
+  position: absolute;
+  background: #ff7a00;
+  border: none;
+  color: #000;
+  font-size: 22px;
+  padding: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.prev { left: 0; }
+.next { right: 0; }
+/* ===== PROMOCIONES 2x2 ===== */
+
+.promociones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+  gap: 25px;
+}
+
+/* ===== TARJETAS ===== */
+
+.promo-card {
+  background: #1f1f1f;
+  padding: 20px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+  transition: transform 0.25s;
+}
+
+.promo-card:hover {
+  transform: translateY(-6px);
+}
+
+/* ===== IMAGEN ===== */
+
+.promo-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+
+/* ===== TITULO ===== */
+
+.promo-card h4 {
+  color: #ff7a00;
+  margin-bottom: 8px;
+}
+
+/* ===== RESPONSIVE PROMOCIONES ===== */
+
+@media (max-width: 768px) {
+
+  .promociones {
+    grid-template-columns: 1fr; /* una sola columna en celular */
+  }
+
+} 
+/* ===== MAPA GOOGLE (iframe) ===== */
+
+iframe {
+  width: 100%;
+  max-width: 450px; /* tamaño normal */
+  height: 300px;
+  border: none !important;
+  border-radius: 12px;
+  box-shadow: none !important;
+  display: block;
+  margin: 20px auto;
+}
+/* ===== ARREGLAR BOOTSTRAP MODO OSCURO ===== */
+
+.container,
+.container-fluid,
+.row,
+.col,
+[class^="col-"] {
+  background: transparent !important;
+}
+
+.card {
+  background: #1b1b1b !important;
+  color: #eee !important;
+  border: none !important;
+}
+/* ===== FOOTER ===== */
+
+.footer {
+  background: #111;
+  color: #fff;
+  padding-top: 40px;
+  font-family: sans-serif;
+}
+
+.footer-contenido {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.footer-seccion h2,
+.footer-seccion h3 {
+  color: #ff9800;
+  margin-bottom: 10px;
+}
+
+.footer-seccion p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.redes a {
+  display: block;
+  text-decoration: none;
+  color: #ddd;
+  margin: 5px 0;
+  transition: 0.3s;
+}
+
+.redes a:hover {
+  color: #ff9800;
+}
+
+.footer-copy {
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+  background: #000;
+  font-size: 14px;
+}
+@media (max-width: 768px) {
+  .footer-contenido {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
